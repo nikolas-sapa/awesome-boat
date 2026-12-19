@@ -1,109 +1,137 @@
 # awesome-boat
 
-The Boat (boat.dev) ecosystem in one place. Boat is YC-backed "cloud computers for agents": full root Linux VM sandboxes with integrated coding agents, snapshots, fork, and per-sandbox AI usage.
+[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-**Scope:** everything people have publicly built on, measured against, or shipped as part of the Boat platform. Official projects first, community projects by category. Stars and dates are as of the 2026-12-17/18 snapshot — check live values before quoting.
+The Boat ([boat.dev](https://boat.dev)) ecosystem in one place. Boat is YC-backed "cloud computers for agents": full root Linux VM sandboxes with integrated coding agents, snapshots, fork, and per-sandbox AI usage. Everything people have publicly built on, measured against, or shipped as part of the platform.
 
-> **Author's note:** I built limani, forkatlas, and boat-minute-gap. They are listed here exactly like everything else — by category, no placement games. Everything below is the community's work.
+<sub>Author's note: I built limani, forkatlas, and boat-minute-gap. They are listed here exactly like everything else — by category, no placement games. Everything else is the community's work.</sub>
+
+## Table of Contents
+
+- [Official](#official) — 10
+- [Fleet Managers & Desktops](#fleet-managers--desktops) — 10
+- [Harness & Chat Plugins](#harness--chat-plugins) — 9
+- [CI & Testing](#ci--testing) — 9
+- [Persistence & Lifecycle](#persistence--lifecycle) — 6
+- [SDKs & Observability](#sdks--observability) — 9
+- [Platform Integrations](#platform-integrations) — 16
+- [Demos & Spectacles](#demos--spectacles) — 4
+- [Adjacent](#adjacent) — 3
 
 ---
 
 ## Official
 
-| Project | What it does |
-|---|---|
-| [optibox](https://github.com/ariana-dot-dev/optibox) | Orchestration for consumer agents: instant shared response while a private sandbox starts/resumes; hands work to agents shipped in the sandbox |
-| [agent-server](https://github.com/ariana-dot-dev/agent-server) | The sandbox agent, CLI and SDK releases |
-| [boat-convex](https://github.com/ariana-dot-dev/boat-convex) | Boat sandboxes (full root Linux VMs) as a Convex component |
-| [battleships](https://github.com/ariana-dot-dev/battleships) | Official comparison of cloud sandbox/VM platforms for agents |
-| [eve-box](https://github.com/ariana-dot-dev/eve-box) / [harbor-box](https://github.com/ariana-dot-dev/harbor-box) | Adapters for eve / harbor environment frameworks |
-| [cloud-sandbox-vm-skills](https://github.com/ariana-dot-dev/cloud-sandbox-vm-skills) | Agent skills that rank Boat on skills.sh |
+_Maintained by the Boat team (ariana-dot-dev)._
 
-**Canonical reading:** [CPU fleets vs rented GPUs](https://boat.dev/blog/cpu-vs-gpu-rendering) · [making a game with 1000+ VMs](https://boat.dev/blog/making-a-game-with-boat) + [boat.dev/game](https://boat.dev/game) · [OpenFactory, the issue-to-PR factory](https://boat.dev/blog/software-factory) · [provider integration benchmark](https://boat.dev/blog/integration-benchmark) · [docs](https://docs.boat.dev)
+- [agent-server](https://github.com/ariana-dot-dev/agent-server) — The sandbox agent, CLI and SDK releases
+- [battleships](https://github.com/ariana-dot-dev/battleships) — Official comparison of cloud sandbox/VM platforms for agents
+- [Boat blog](https://boat.dev/blog) — Canonical writeups: CPU fleets vs rented GPUs, a game QA'd across 1000+ VMs, the OpenFactory issue-to-PR factory, the provider integration benchmark
+- [Boat docs](https://docs.boat.dev) — Platform documentation: snapshots, fork, integrated agents, limits, API
+- [boat-convex](https://github.com/ariana-dot-dev/boat-convex) — Boat sandboxes (full root Linux VMs) as a Convex component
+- [boat-sdk (Python)](https://pypi.org/project/boat-sdk/) — Official Python SDK for the Boat Public API v1 — what Airflow builds on
+- [cloud-sandbox-vm-skills](https://github.com/ariana-dot-dev/cloud-sandbox-vm-skills) — Agent skills that rank Boat on skills.sh
+- [eve-box](https://github.com/ariana-dot-dev/eve-box) — Adapter for the eve environment framework
+- [harbor-box](https://github.com/ariana-dot-dev/harbor-box) — Adapter for the harbor environment framework
+- [optibox](https://github.com/ariana-dot-dev/optibox) — Orchestration for consumer agents: instant shared response while a private sandbox starts/resumes; hands work to agents shipped in the sandbox
 
-## Fleet managers & desktop apps
+## Fleet Managers & Desktops
 
-| Project | Stars* | What it does |
-|---|---|---|
-| [flotilla](https://github.com/joseph-lozano/flotilla) | 23 | Mac/Linux app: fleet of Claude Code threads, each in its own Boat VM; idle stop, wake on message, prompt→merged-PR |
-| [supercomputer](https://github.com/monotykamary/supercomputer) | 5 | Job runner over a warm Boat VM pool; RunPod for GPU, Modal fallback |
-| [t3fleet](https://github.com/flemzord/t3fleet) | 2 | Go daemon pairing T3 Code with workers on Boat or Namespace |
-| [t3boat](https://github.com/trevize-dev/t3boat) | 6 | MCP server: T3 Code orchestrator boots Boat sandboxes for subagents, idle-reaper cleanup |
-| [tender](https://github.com/leynier/tender) | 1 | Sleep-aware: pay only while agents work |
-| [boatparty](https://github.com/amxv/boatparty) | — | Code locally, test remotely: builds/tests/dev servers on warm sandboxes |
-| [zuse](https://github.com/swarajbachu/zuse) | — | Chat-first desktop app for coding agents; migrated its agent cloud hosting to Boat |
+_Run and watch many agent sandboxes from one place._
 
-## Harness & chat plugins
+- [Armada](https://www.npmjs.com/package/@the-vibe-company/armada) — Launch Claude Code / Codex / OpenCode agents into Boat / Modal / Docker sandboxes from reusable goldens
+- [boatparty](https://github.com/amxv/boatparty) — Code locally, test remotely: builds/tests/dev servers on warm sandboxes
+- [flotilla](https://github.com/joseph-lozano/flotilla) — Mac/Linux app: fleet of Claude Code threads, each in its own Boat VM; idle stop, wake on message, prompt to merged PR
+- [flotilla-public](https://github.com/Rystic-Inc/flotilla-public) — Public source companion to flotilla: launch / steer / relay / watch coding agents in Boat sandboxes
+- [supercomputer](https://github.com/monotykamary/supercomputer) — Job runner over a warm Boat VM pool; RunPod for GPU, Modal fallback
+- [t3boat](https://github.com/trevize-dev/t3boat) — MCP server: T3 Code orchestrator boots Boat sandboxes for subagents, idle-reaper cleanup
+- [t3fleet](https://github.com/flemzord/t3fleet) — Go daemon pairing T3 Code with workers on Boat or Namespace
+- [t3fleet (Rust)](https://github.com/abaudhuin/t3fleet) — Minimal Rust control plane + CLI for managing Boat sandboxes with T3 Code
+- [tender](https://github.com/leynier/tender) — Sleep-aware: pay only while agents work
+- [zuse](https://github.com/swarajbachu/zuse) — Chat-first desktop app for coding agents; migrated its agent cloud hosting to Boat
 
-| Project | Stars* | What it does |
-|---|---|---|
-| [bb-plugin-boat](https://github.com/thelaggingway/bb-plugin-boat) | 7 | bb machine-provider: forks a base box per thread as a disposable runner |
-| [t3-sandboxes](https://github.com/digitalxero/t3-sandboxes) | 4 | T3 Code plugin: Docker + Boat providers, snapshots + credential environments |
-| [bb-boat](https://github.com/ai-ecoverse/bb-boat) | 1 | bb threads, each on a fresh Boat VM |
-| [orca-boat-sandbox](https://github.com/codeious/orca-boat-sandbox) | 1 | Orca plugin: workspace-per-sandbox, shared team tool snapshots |
-| [herdr-boat-sandbox](https://github.com/dmnkgrc/herdr-boat-sandbox) / [herdr-boat-machines](https://github.com/d4rm5/herdr-boat-machines) | 0 | herdr terminal-pane plugins |
-| [boat-acp](https://github.com/srt54558/boat-acp) | 0 | ACP/MCP bridges to sandboxes and their built-in agents |
-| [kimi-box-plugin](https://github.com/ariana-dot-dev/kimi-box-plugin) | 0 | Official Kimi Code plugin: 18 skills + slash commands |
+## Harness & Chat Plugins
 
-## CI, testing & benchmarks
+_Editors, terminals and chat clients that drive Boat sandboxes._
 
-| Project | What it does |
-|---|---|
-| [boatkite](https://github.com/gabrielvfonseca/boatkite) | Buildkite watcher → fresh Boat VM per job |
-| [dinghy](https://github.com/magndotcc/dinghy) | Ephemeral GitHub Actions runners on Boat VMs |
-| [boat-skill](https://github.com/barisgit/boat-skill) | Agent skill: builds/tests on VMs forked from a warm snapshot |
-| [test-broker](https://github.com/airstack/test-broker) | Coordinates test runs across Boat/VPS/local |
-| [hpc-sandbox-benchmarks](https://github.com/starslingdev/hpc-sandbox-benchmarks) | Cross-provider sandbox benchmark suite with a public leaderboard |
-| [ci-router.com](https://ci-router.com/providers) | Third-party CI/sandbox provider rankings |
-| [forkatlas](https://github.com/nikolas-sapa/forkatlas) | Measured study: fork a broken sandbox into identical universes, race parallel coding agents, verify in clean forks. Open harness + data |
-| [boat-minute-gap](https://github.com/nikolas-sapa) | Sandbox start-latency decomposition, measured with raw receipts |
+### Agent skills
 
-## Persistence, lifecycle & devices
+- [davidondrej/skills — boat](https://github.com/davidondrej/skills) — Agent skill for managing Boat via API/CLI/SSH: provisioning, secrets, snapshots, stop/resume/fork
 
-| Project | Stars* | What it does |
-|---|---|---|
-| [boat-keep](https://github.com/pcstyleorg/boat-keep) | 11 | CRIU: keep running processes alive across fork, stop, reboot, resize |
-| [theseus](https://github.com/handlemotion/theseus) | 0 | Autoscaler: in-sandbox memory watcher, stop→resume at a different size |
-| [boat-nap](https://github.com/Hexay/boat-nap) | — | Idle auto-stop + SSH wake-on-connect |
-| [boat-build](https://github.com/Hexay/boat-build) | — | Dockerfile → saved snapshot with step cache |
-| [boat-estimate](https://github.com/Hexay/boat-estimate) | — | Cost estimator for Claude Code sessions |
-| [portside](https://github.com/Chinmay-KB/portside) | — | Cloud Android emulator on Boat |
+## CI & Testing
 
-## SDKs, MCP & observability
+_Ephemeral runners, test fan-out, and measurement of the platform._
 
-| Project | What it does |
-|---|---|
-| [boat-sdk](https://github.com/voxgig-sdk/boat-sdk) | Unofficial SDKs in 6 languages + CLI + MCP server |
-| [boat-client-rs](https://github.com/nessalabs/boat-client-rs) | Async Rust client |
-| [boat-sdk-rs](https://github.com/caelurium/boat-sdk-rs) / [boat-cli-rs](https://github.com/caelurium/boat-cli-rs) | Second Rust SDK + independent CLI |
-| [boat-mcp](https://github.com/amitray007/boat-mcp) | MCP server wrapping the Boat API |
-| [1claw-boat](https://github.com/1clawAI/1claw-boat) | Key-vault layer: redacts echoed secrets, hash-chained audit log, prompt-injection screening |
-| [boat-dashboard](https://github.com/chebykinn/boat-dashboard) | Live spend/limits dashboard, SSE streaming |
-| [boat-fleet](https://github.com/alecharmon/boat-fleet) | Pixel-art TUI for sandbox fleets |
-| [boat-menubar](https://github.com/amxv/boat-menubar) | macOS wallet/sandbox menubar |
+### Measurement studies
 
-## Platform integrations
+- [forkatlas](https://github.com/nikolas-sapa/forkatlas) — Measured study: fork a broken sandbox into identical universes, race parallel coding agents, verify in clean forks; open harness + data
 
-- [openclaw](https://github.com/openclaw/openclaw) — first-party Boat support (`docs/install/boat.md`)
-- [notte](https://github.com/nottelabs/notte) — Boat examples (`examples/boat/`)
-- [scaleapi/agentenv-framework PR #376](https://github.com/scaleapi/agentenv-framework/pull/376) — Boat as a managed sandbox provider
-- [omnigent PR #9873](https://github.com/omnigent-ai/omnigent) — Boat provider support
-- Community products with BYO-Boat: Capy alternative (@shujanshaikh), rakazobot (@elie2222)
+## Persistence & Lifecycle
 
-## Demos & spectacles
+_Keeping processes alive, resizing, sleeping, waking._
 
-- **[Siege of the Citadel](https://boat.dev/game)** — official: agent playtested, QA'd and filmed a full game across 1000+ VMs ([writeup](https://boat.dev/blog/making-a-game-with-boat))
-- 32-VM Blender mascot render, 900 frames, zero local compute (@garrrikkotua)
-- 38 VMs × 152 CPU workers → 38,912 parametric trophy designs, 1.5M simulations (@TravLauren, BoatHackathon)
+- [boat-build](https://github.com/Hexay/boat-build) — Dockerfile to saved snapshot with step cache
+- [boat-estimate](https://github.com/Hexay/boat-estimate) — Cost estimator for Claude Code sessions
+- [boat-keep](https://github.com/pcstyleorg/boat-keep) — CRIU: keep running processes alive across fork, stop, reboot, resize
+- [boat-nap](https://github.com/Hexay/boat-nap) — Idle auto-stop + SSH wake-on-connect
+- [portside](https://github.com/Chinmay-KB/portside) — Cloud Android emulator on Boat
+- [theseus](https://github.com/handlemotion/theseus) — Autoscaler: in-sandbox memory watcher, stop-resume at a different size
+
+## SDKs & Observability
+
+_Client libraries, protocol bridges, dashboards._
+
+### Observability
+
+- [boat-dashboard](https://github.com/chebykinn/boat-dashboard) — Live spend/limits dashboard, SSE streaming
+- [boat-fleet](https://github.com/alecharmon/boat-fleet) — Pixel-art TUI for sandbox fleets
+- [boat-menubar](https://github.com/amxv/boat-menubar) — macOS wallet/sandbox menubar
+
+### Security
+
+- [1claw-boat](https://github.com/1clawAI/1claw-boat) — Key-vault layer: redacts echoed secrets, hash-chained audit log, prompt-injection screening
+
+## Platform Integrations
+
+_Boat as a first-class provider inside other products._
+
+- [agentenv-framework](https://github.com/scaleapi/agentenv-framework/pull/376) — Boat as a managed sandbox provider in Scale's agent-environment eval framework
+- [Alchemy](https://github.com/alchemy-run/alchemy) — Infrastructure-as-code framework with Boat sandboxes as a first-class resource (npm @alchemy.run/boat)
+- [Apache Airflow](https://github.com/apache/airflow/blob/main/providers/common/ai/src/airflow/providers/common/ai/sandbox/boat.py) — Official Airflow sandbox backend: agent commands run in Boat sandboxes via the official boat-sdk
+- [Arkenos](https://arkenos.com/) — Self-improving AI workspace: hundreds of isolated Boat sandboxes in parallel for agent swarms
+- [background-agents](https://github.com/open-inspect/background-agents) — Open-source background-agents system; builds and prunes Boat base snapshots from a provider-neutral image bundle
+- [Beachside](https://www.npmjs.com/package/@beachside/boat) — Compute platform's full-VM sandbox provider adapter for Boat
+- [brain-kit](https://github.com/schlessera/brain-kit) — External compute provider: Boat sandboxes as a built-in transport (@schlessera/brain-compute-boat)
+- [ComputeSDK boat adapter](https://github.com/computesdk/computesdk/tree/main/packages/boat) — Official ComputeSDK adapter: Ubuntu sandboxes with streaming, named snapshots and preview URLs
+- [notte](https://github.com/nottelabs/notte) — Agent framework with Boat examples (examples/boat/)
+- [omnigent](https://github.com/omnigent-ai/omnigent) — Boat provider support (PR #9873)
+- [OneCLI](https://github.com/onecli/onecli) — Agent vault: API keys never enter the sandbox; works with sign-in-with-boat
+- [OpenBot](https://github.com/openbot-hub/openbot) — Local-first desktop for teams of AI agents; hosted account servers start from named Boat snapshot templates and use Boat webhooks
+- [openclaw](https://github.com/openclaw/openclaw) — Agent framework with first-party Boat support (docs/install/boat.md)
+- [Sandbox Router (boat)](https://www.npmjs.com/package/@finalai/sandbox-router-boat) — Boat provider for the Sandbox Router over the public REST API
+- [Suparagent](https://github.com/Anil-matcha/suparagent) — Open-source AI coworkers with isolated computers and approvals; hosted preview is BYO-Boat-key
+- [Zeron](https://github.com/zeronsh/zeron) — Native control plane for Claude Code/Codex/Cursor/Devin; Boat is the default sandbox provider
+
+## Demos & Spectacles
+
+_Things built with Boat that are worth watching._
+
+- [ooz-doom](https://github.com/jb41/ooz-doom) — Doom-style demo on sandboxes
+- [sea-trial](https://github.com/Chinteyley/sea-trial) — Agent stress-tests a startup's site claims in its own sandbox
 - [shakedown](https://github.com/conrs/shakedown) — AI playtesting crews for web games on Boat desktops
-- [sea-trial](https://github.com/Chinteyley/sea-trial) — agent stress-tests a startup's site claims in its own sandbox
-- [ooz-doom](https://github.com/jb41/ooz-doom) — doom-style demo on sandboxes
+- [Siege of the Citadel](https://boat.dev/game) — Official: an agent playtested, QA'd and filmed a full game across 1000+ VMs
 
-## Not-on-Boat but adjacent
+## Adjacent
 
-- [raft](https://github.com/Microck/raft) (32★) — self-hosted open-source Boat alternative (Incus), snapshots+forks parity
-- [battleships](https://github.com/ariana-dot-dev/battleships) — the official cross-platform comparison
+_Self-hosted alternatives and cross-platform comparisons._
+
+### Coverage
+
+- [Boat setup review (video)](https://www.youtube.com/watch?v=9cIpRtBzrwI) — Third-party setup and honest review: a cloud computer for Claude Code and Codex
+- [useago explainer](https://www.useago.com/blog/boat-dev-agent-sandbox-vm/) — Blog explainer: running background agents on boat.dev — pricing and VMs
 
 ---
 
-*Stars/dates: 2026-12-17/18 snapshot. Descriptions are the authors' own, compressed. Missing something? PRs welcome — one line about what it does and a link is enough.*
+**Adding something?** Open an issue or PR — one line on what it does and a link is enough. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+<sub>Descriptions are the authors' own, compressed. Snapshot discipline: stats quoted per-entry carry their capture date. Last render: 2026-12-19.</sub>

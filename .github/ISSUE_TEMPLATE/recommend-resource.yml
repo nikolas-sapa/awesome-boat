@@ -1,0 +1,35 @@
+name: Recommend a resource
+description: Suggest a Boat-ecosystem project, skill, or post for the list
+title: "[resource] <name>"
+labels: ["resource"]
+body:
+  - type: input
+    id: name
+    attributes: { label: Name, description: "Project or post name" }
+    validations: { required: true }
+  - type: input
+    id: link
+    attributes: { label: Link, description: "URL (GitHub repo, post, site)" }
+    validations: { required: true }
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Official
+        - Fleet Managers & Desktops
+        - Harness & Chat Plugins
+        - CI, Testing & Benchmarks
+        - Persistence & Lifecycle
+        - SDKs, MCP & Observability
+        - Platform Integrations
+        - Demos & Spectacles
+        - Adjacent
+    validations: { required: true }
+  - type: textarea
+    id: description
+    attributes: { label: What it does, description: "One or two lines, in the author's own words" }
+    validations: { required: true }
+  - type: input
+    id: author
+    attributes: { label: Author / handle, description: "Who built it" }

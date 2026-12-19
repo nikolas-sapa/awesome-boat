@@ -1,0 +1,23 @@
+# awesome-boat registry
+# Categories in the order they render in the README.
+intro: "The Boat ([boat.dev](https://boat.dev)) ecosystem in one place. Boat is YC-backed \"cloud computers for agents\": full root Linux VM sandboxes with integrated coding agents, snapshots, fork, and per-sandbox AI usage. Everything people have publicly built on, measured against, or shipped as part of the platform."
+note: "Author's note: I built limani, forkatlas, and boat-minute-gap. They are listed here exactly like everything else — by category, no placement games. Everything else is the community's work."
+categories:
+  - name: "Official"
+    description: "Maintained by the Boat team (ariana-dot-dev)."
+  - name: "Fleet Managers & Desktops"
+    description: "Run and watch many agent sandboxes from one place."
+  - name: "Harness & Chat Plugins"
+    description: "Editors, terminals and chat clients that drive Boat sandboxes."
+  - name: "CI & Testing"
+    description: "Ephemeral runners, test fan-out, and measurement of the platform."
+  - name: "Persistence & Lifecycle"
+    description: "Keeping processes alive, resizing, sleeping, waking."
+  - name: "SDKs & Observability"
+    description: "Client libraries, protocol bridges, dashboards."
+  - name: "Platform Integrations"
+    description: "Boat as a first-class provider inside other products."
+  - name: "Demos & Spectacles"
+    description: "Things built with Boat that are worth watching."
+  - name: "Adjacent"
+    description: "Self-hosted alternatives and cross-platform comparisons."
