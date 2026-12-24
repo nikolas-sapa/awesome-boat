@@ -25,6 +25,24 @@ jobs:
       - run: python3 scripts/check_links.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - name: commit results if changed
+      - name: commit if changed
         run: |
-          git diff --quiet data/link-check-latest.json || (git config user.name "awesome-boat bot" && git config user.email "bot@users.noreply.github.com" && git add data/link-check-latest.json && git commit -m "chore: update link-check results" && git pull --rebase origin main && git push)
+          git config user.name "awesome-boat bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/link-check-latest.json
+          if git diff --cached --quiet; then
+            echo "no change"
+            exit 0
+          fi
+          git commit -m "chore: update link-check results"
+          # Other data workflows may have pushed to main meanwhile; replay our
+          # fresh data on top (take ours on conflict) and retry the push.
+          for i in 1 2 3; do
+            if git push; then exit 0; fi
+            git pull --rebase origin main || {
+              git checkout --theirs data/link-check-latest.json 2>/dev/null || true
+              git add data/link-check-latest.json
+              git -c core.editor=true rebase --continue 2>/dev/null || true
+            }
+          done
+          echo "push failed after retries"; exit 1

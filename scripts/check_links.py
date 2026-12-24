@@ -83,6 +83,23 @@ def main():
     errored = [r for r in results if r["verdict"] == "error"]
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     OUT.parent.mkdir(parents=True, exist_ok=True)
+
+    # Write only when the result sets change: an unchanged checked_at keeps the
+    # file stable across runs, so bot commits never churn over timestamps.
+    def fingerprint(d):
+        return (sorted(x["link"] for x in d["dead"]),
+                sorted(x["link"] for x in d["error"]),
+                sorted(d["archived"]))
+    if OUT.exists():
+        try:
+            prev = json.loads(OUT.read_text(encoding="utf-8"))
+            if fingerprint(prev) == (fingerprint({"dead": dead, "error": errored,
+                                                  "archived": [r["repo"] for r in results if r.get("archived")]})):
+                print(f"{len(results)} links checked: {len(dead)} dead, {len(errored)} error, "
+                      f"{len(results) - len(dead) - len(errored)} ok (unchanged since {prev.get('checked_at')})")
+                return
+        except (json.JSONDecodeError, KeyError):
+            pass  # unreadable previous file: overwrite
     OUT.write_text(json.dumps({
         "checked_at": now,
         "total": len(results),

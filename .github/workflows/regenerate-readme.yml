@@ -23,4 +23,22 @@ jobs:
       - run: python3 generate_readme.py
       - name: commit if changed
         run: |
-          git diff --quiet README.md || (git config user.name "awesome-boat bot" && git config user.email "bot@users.noreply.github.com" && git add README.md && git commit -m "regenerate README from resources.csv" && git pull --rebase origin main && git push)
+          git config user.name "awesome-boat bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add README.md
+          if git diff --cached --quiet; then
+            echo "no change"
+            exit 0
+          fi
+          git commit -m "regenerate README from resources.csv"
+          # Other data workflows may have pushed to main meanwhile; replay our
+          # fresh data on top (take ours on conflict) and retry the push.
+          for i in 1 2 3; do
+            if git push; then exit 0; fi
+            git pull --rebase origin main || {
+              git checkout --theirs README.md 2>/dev/null || true
+              git add README.md
+              git -c core.editor=true rebase --continue 2>/dev/null || true
+            }
+          done
+          echo "push failed after retries"; exit 1
