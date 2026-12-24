@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Render README.md from resources.csv, validating every row against config.yaml.
 
-Usage: python3 generate_readme.py
+Usage:
+  python3 generate_readme.py          # render README.md
+  python3 generate_readme.py --check  # validate + compare rendered output to README.md; exit 1 if it differs
+
 Fails (exit 1) on: unknown category, duplicate ID, duplicate link, missing fields.
 """
 import csv
 import datetime
+import difflib
 import sys
 from pathlib import Path
 
@@ -19,7 +23,7 @@ ROOT = Path(__file__).parent
 CSV_PATH = ROOT / "resources.csv"
 CONFIG = ROOT / "config.yaml"
 OUT = ROOT / "README.md"
-
+TICKER = ROOT / "data" / "ticker.csv"
 FIELDS = ["id", "name", "category", "subcategory", "link", "author", "author_link",
           "active", "date_added", "description"]
 
@@ -48,13 +52,46 @@ def validate(rows, categories):
         ids.add(r["id"]); links.add(r["link"])
     return errors
 
-def render(rows, categories, intro, note):
-    today = datetime.date.today().isoformat()
+def load_ticker_top(max_rows=10):
+    """Return (as_of_date, [rows]) for the newest ticker snapshot, or None when absent/empty."""
+    if not TICKER.exists():
+        return None
+    with TICKER.open(newline="", encoding="utf-8") as f:
+        rows = [r for r in csv.DictReader(f) if r.get("date") and r.get("repo")]
+    if not rows:
+        return None
+    latest = max(r["date"] for r in rows)
+    snap = [r for r in rows if r["date"] == latest]
+    snap.sort(key=lambda r: int(r.get("stars") or 0), reverse=True)
+    return latest, snap[:max_rows]
+
+def render_pulse(ticker):
+    as_of, snap = ticker
+    github_entries = 0
+    with CSV_PATH.open(newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if "github.com" in r.get("link", "") and r.get("active", "").strip().upper() == "TRUE":
+                github_entries += 1
+    lines = ["## Ecosystem pulse", "",
+             f"<sub>Top {len(snap)} GitHub-hosted entries by stars, collected nightly from the "
+             f"GitHub API. As of {as_of}; {github_entries} active GitHub-hosted entries in the list.</sub>",
+             "", "| Repository | Stars | Forks |", "|---|---:|---:|"]
+    for r in snap:
+        lines.append(f"| [{r['repo']}](https://github.com/{r['repo']}) | {r['stars']} | {r['forks']} |")
+    lines.append("")
+    return lines
+
+def render(rows, categories, intro, note, today=None):
+    if today is None:
+        today = datetime.date.today()
     lines = ["# awesome-boat", "",
              f"[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)", "",
              intro, "",
-             f"<sub>{note}</sub>", "",
-             "## Table of Contents", ""]
+             f"<sub>{note}</sub>", ""]
+    ticker = load_ticker_top()
+    if ticker:
+        lines += render_pulse(ticker)
+    lines += ["## Table of Contents", ""]
     for c in categories:
         n = sum(1 for r in rows if r["category"] == c["name"] and r["active"].strip().upper() == "TRUE")
         lines.append(f"- [{c['name']}](#{c['name'].lower().replace(' ', '-').replace('&', '').replace(',', '')}) — {n}")
@@ -79,7 +116,7 @@ def render(rows, categories, intro, note):
             lines.append("")
     lines += ["---", "",
               f"**Adding something?** Open an issue or PR — one line on what it does and a link is enough. See [CONTRIBUTING.md](CONTRIBUTING.md).",
-              "", f"<sub>Descriptions are the authors' own, compressed. Snapshot discipline: stats quoted per-entry carry their capture date. Last render: {today}.</sub>", ""]
+              "", f"<sub>Descriptions are the authors' own, compressed. Snapshot discipline: stats quoted per-entry carry their capture date. Last render: {today.isoformat()}.</sub>", ""]
     return "\n".join(lines)
 
 def main():
@@ -90,7 +127,18 @@ def main():
         print("VALIDATION FAILED:")
         for e in errors: print(" -", e)
         sys.exit(1)
-    OUT.write_text(render(rows, categories, intro, note), encoding="utf-8")
+    output = render(rows, categories, intro, note)
+    if "--check" in sys.argv[1:]:
+        current = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
+        if output != current:
+            diff = "\n".join(difflib.unified_diff(
+                current.splitlines(), output.splitlines(),
+                fromfile="README.md (committed)", tofile="README.md (rendered)", lineterm=""))
+            print("README.md is out of date; run `make render` and commit:\n" + diff)
+            sys.exit(1)
+        print("OK: README.md matches the registry render")
+        return
+    OUT.write_text(output, encoding="utf-8")
     active = sum(1 for r in rows if r["active"].strip().upper() == "TRUE")
     print(f"OK: {active} active of {len(rows)} entries -> README.md")
 
