@@ -1,0 +1,37 @@
+name: Bug report
+description: Something here is wrong — a bad link, a wrong claim, a render bug.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong?
+      description: One entry, one line of the README, or one script. Quote it exactly.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: |
+        What you observed, with a capture date. Example: "link returns 404 as of 2026-12-24"
+        or "README says 12 entries in CI & Testing, resources.csv has 13".
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Dead / wrong link
+        - Wrong or stale description
+        - Entry should be deactivated (active=FALSE)
+        - Generator / scripts bug
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Proposed fix
+      description: Optional, but a concrete suggestion gets merged faster.

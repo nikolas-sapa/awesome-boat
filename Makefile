@@ -1,0 +1,25 @@
+.PHONY: render check test golden check-links ticker social
+
+render:            ## regenerate README.md from resources.csv
+	python3 generate_readme.py
+
+check:             ## CI-style dry-run: validate + verify README.md is current
+	python3 generate_readme.py --check
+
+test:              ## run the pytest suite
+	python -m pytest tests/ -q
+
+golden:            ## regenerate tests/golden/README.golden.md (only when the intended output changed)
+	python3 -c "import sys, datetime; sys.path.insert(0, '.'); import generate_readme as g; \
+cats, intro, note = g.load_config(); \
+open('tests/golden/README.golden.md', 'w').write( \
+g.render(g.load_rows(), cats, intro, note, today=datetime.date(2026, 12, 18)))"
+
+check-links:       ## check every link in resources.csv -> data/link-check-latest.json
+	python3 scripts/check_links.py
+
+ticker:            ## collect tonight's stars/forks snapshot -> data/ticker.csv
+	python3 scripts/update_ticker.py
+
+social:            ## regenerate assets/social-preview.png (1280x640)
+	python3 scripts/social-preview.py
