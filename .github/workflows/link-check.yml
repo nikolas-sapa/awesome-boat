@@ -7,6 +7,10 @@ on:
     paths: ["resources.csv", "scripts/check_links.py", ".github/workflows/link-check.yml"]
   workflow_dispatch:
 
+concurrency:
+  group: link-check
+  cancel-in-progress: false
+
 permissions:
   contents: write
   issues: write
@@ -23,4 +27,4 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
       - name: commit results if changed
         run: |
-          git diff --quiet data/link-check-latest.json || (git config user.name "awesome-boat bot" && git config user.email "bot@users.noreply.github.com" && git add data/link-check-latest.json && git commit -m "chore: update link-check results" && git push)
+          git diff --quiet data/link-check-latest.json || (git config user.name "awesome-boat bot" && git config user.email "bot@users.noreply.github.com" && git add data/link-check-latest.json && git commit -m "chore: update link-check results" && git pull --rebase origin main && git push)
