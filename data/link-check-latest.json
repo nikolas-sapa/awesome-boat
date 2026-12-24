@@ -1,15 +1,8 @@
 {
-  "checked_at": "2026-12-24T13:51:46Z",
+  "checked_at": "2026-12-24T13:54:32Z",
   "total": 76,
   "dead": [],
   "error": [
-    {
-      "link": "https://github.com/amitray007/boat-mcp",
-      "repo": "amitray007/boat-mcp",
-      "status": "ok",
-      "archived": true,
-      "verdict": "error"
-    },
     {
       "link": "https://www.npmjs.com/package/@beachside/boat",
       "status": "403",
