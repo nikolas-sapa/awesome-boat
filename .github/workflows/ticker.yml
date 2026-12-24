@@ -1,0 +1,27 @@
+name: ticker
+
+on:
+  schedule:
+    - cron: "30 4 * * *" # nightly 04:30 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: collect stars/forks
+        # Never fail the run: a skipped night is a gap in the ticker, not a
+        # broken README. The render skips the pulse section on missing data.
+        continue-on-error: true
+        run: python3 scripts/update_ticker.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: commit ticker if changed
+        run: |
+          git diff --quiet data/ticker.csv || (git config user.name "awesome-boat bot" && git config user.email "bot@users.noreply.github.com" && git add data/ticker.csv && git commit -m "chore: ticker snapshot $(date -u +%F)" && git push)

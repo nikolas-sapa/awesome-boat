@@ -2,7 +2,7 @@ name: regenerate-readme
 
 on:
   push:
-    paths: ["resources.csv", "config.yaml", "generate_readme.py"]
+    paths: ["resources.csv", "config.yaml", "generate_readme.py", "data/ticker.csv"]
   workflow_dispatch:
 
 permissions:

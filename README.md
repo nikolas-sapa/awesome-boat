@@ -6,6 +6,23 @@ The Boat ([boat.dev](https://boat.dev)) ecosystem in one place. Boat is YC-backe
 
 <sub>Author's note: I built limani, forkatlas, and boat-minute-gap. They are listed here exactly like everything else — by category, no placement games. Everything else is the community's work.</sub>
 
+## Ecosystem pulse
+
+<sub>Top 10 GitHub-hosted entries by stars, collected nightly from the GitHub API. As of 2026-12-24; 65 active GitHub-hosted entries in the list.</sub>
+
+| Repository | Stars | Forks |
+|---|---:|---:|
+| [openclaw/openclaw](https://github.com/openclaw/openclaw) | 396714 | 83278 |
+| [apache/airflow](https://github.com/apache/airflow) | 48063 | 18732 |
+| [openbot-hub/openbot](https://github.com/openbot-hub/openbot) | 19147 | 1902 |
+| [omnigent-ai/omnigent](https://github.com/omnigent-ai/omnigent) | 11924 | 2046 |
+| [Anil-matcha/suparagent](https://github.com/Anil-matcha/suparagent) | 7408 | 990 |
+| [davidondrej/skills](https://github.com/davidondrej/skills) | 4446 | 628 |
+| [zeronsh/zeron](https://github.com/zeronsh/zeron) | 4010 | 422 |
+| [onecli/onecli](https://github.com/onecli/onecli) | 3718 | 291 |
+| [open-inspect/background-agents](https://github.com/open-inspect/background-agents) | 3597 | 524 |
+| [alchemy-run/alchemy](https://github.com/alchemy-run/alchemy) | 2483 | 372 |
+
 ## Table of Contents
 
 - [Official](#official) — 10
@@ -134,4 +151,4 @@ _Self-hosted alternatives and cross-platform comparisons._
 
 **Adding something?** Open an issue or PR — one line on what it does and a link is enough. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-<sub>Descriptions are the authors' own, compressed. Snapshot discipline: stats quoted per-entry carry their capture date. Last render: 2026-12-19.</sub>
+<sub>Descriptions are the authors' own, compressed. Snapshot discipline: stats quoted per-entry carry their capture date. Last render: 2026-12-24.</sub>
