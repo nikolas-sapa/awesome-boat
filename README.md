@@ -17,11 +17,11 @@ The Boat ([boat.dev](https://boat.dev)) ecosystem in one place. Boat is YC-backe
 |---|---:|---:|
 | [openclaw/openclaw](https://github.com/openclaw/openclaw) | 396716 | 83278 |
 | [apache/airflow](https://github.com/apache/airflow) | 48063 | 18732 |
-| [openbot-hub/openbot](https://github.com/openbot-hub/openbot) | 19149 | 1902 |
+| [openbot-hub/openbot](https://github.com/openbot-hub/openbot) | 19150 | 1902 |
 | [omnigent-ai/omnigent](https://github.com/omnigent-ai/omnigent) | 11924 | 2046 |
 | [Anil-matcha/suparagent](https://github.com/Anil-matcha/suparagent) | 7408 | 990 |
 | [davidondrej/skills](https://github.com/davidondrej/skills) | 4446 | 628 |
-| [zeronsh/zeron](https://github.com/zeronsh/zeron) | 4010 | 422 |
+| [zeronsh/zeron](https://github.com/zeronsh/zeron) | 4011 | 422 |
 | [onecli/onecli](https://github.com/onecli/onecli) | 3718 | 291 |
 | [open-inspect/background-agents](https://github.com/open-inspect/background-agents) | 3597 | 524 |
 | [alchemy-run/alchemy](https://github.com/alchemy-run/alchemy) | 2483 | 372 |
