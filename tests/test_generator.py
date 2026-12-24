@@ -133,12 +133,21 @@ def test_render_renders_subcategories(config):
 
 # ---------------------------------------------------------------- golden file
 
-def test_render_golden_file(config):
+def test_render_golden_file(config, monkeypatch):
     """Full render of the committed registry against a committed golden file.
 
+    The Ecosystem pulse section renders live ticker data, which the PR merge
+    ref (main's nightly ticker commit merged in) can legitimately differ on —
+    so the golden test pins the ticker to a committed fixture and tests the
+    rest of the render deterministically. Pulse itself is covered separately
+    by test_render_includes_pulse.
     Regenerate with:  make golden  (only when the intended output changed).
     """
     cats, intro, note, _, badges = config
+    monkeypatch.setattr(
+        gen, "load_ticker_top",
+        lambda max_rows=10: ("2026-12-18", [{"repo": "example/one", "stars": 5, "forks": 1, "url": "https://github.com/example/one"}]),
+    )
     rows = gen.load_rows()
     text = gen.render(rows, cats, intro, note, today=FIXED_DATE, badges=badges)
     golden = (REPO / "tests" / "golden" / "README.golden.md").read_text(encoding="utf-8")
