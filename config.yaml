@@ -24,3 +24,6 @@ categories:
     description: "Things built with Boat that are worth watching."
   - name: "Adjacent"
     description: "Self-hosted alternatives and cross-platform comparisons."
+badges:
+  - "[![CI](https://github.com/nikolas-sapa/awesome-boat/actions/workflows/ci.yml/badge.svg)](https://github.com/nikolas-sapa/awesome-boat/actions/workflows/ci.yml)"
+  - "[![Link check](https://github.com/nikolas-sapa/awesome-boat/actions/workflows/link-check.yml/badge.svg)](https://github.com/nikolas-sapa/awesome-boat/actions/workflows/link-check.yml)"
