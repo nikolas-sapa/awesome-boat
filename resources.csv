@@ -1,10 +1,10 @@
 id,name,category,subcategory,link,author,author_link,active,date_added,description,primitives
 official-optibox,optibox,Official,,https://github.com/ariana-dot-dev/optibox,Boat,https://github.com/ariana-dot-dev,TRUE,2026-12-18,Orchestration for consumer agents: instant shared response while a private sandbox starts/resumes; hands work to agents shipped in the sandbox,"resume,agent"
 official-agent-server,agent-server,Official,,https://github.com/ariana-dot-dev/agent-server,Boat,https://github.com/ariana-dot-dev,TRUE,2026-12-18,"The sandbox agent, CLI and SDK releases","agent,api"
-official-boat-convex,boat-convex,Official,,https://github.com/ariana-dot-dev/boat-convex,Boat,https://github.com/ariana-dot-dev,TRUE,2026-12-18,Boat sandboxes (full root Linux VMs) as a Convex component,api
+official-boat-convex,boat-convex,Official,,https://github.com/ariana-dot-dev/boat-convex,Boat,https://github.com/ariana-dot-dev,TRUE,2026-12-18,Boat sandboxes (full root Linux VMs) as a Convex component,
 official-battleships,battleships,Official,,https://github.com/ariana-dot-dev/battleships,Boat,https://github.com/ariana-dot-dev,TRUE,2026-12-18,Official comparison of cloud sandbox/VM platforms for agents,
-official-eve-box,eve-box,Official,,https://github.com/ariana-dot-dev/eve-box,Boat,https://github.com/ariana-dot-dev,TRUE,2026-12-18,Adapter for the eve environment framework,api
-official-harbor-box,harbor-box,Official,,https://github.com/ariana-dot-dev/harbor-box,Boat,https://github.com/ariana-dot-dev,TRUE,2026-12-18,Adapter for the harbor environment framework,api
+official-eve-box,eve-box,Official,,https://github.com/ariana-dot-dev/eve-box,Boat,https://github.com/ariana-dot-dev,TRUE,2026-12-18,Adapter for the eve environment framework,
+official-harbor-box,harbor-box,Official,,https://github.com/ariana-dot-dev/harbor-box,Boat,https://github.com/ariana-dot-dev,TRUE,2026-12-18,Adapter for the harbor environment framework,
 official-skills,cloud-sandbox-vm-skills,Official,,https://github.com/ariana-dot-dev/cloud-sandbox-vm-skills,Boat,https://github.com/ariana-dot-dev,TRUE,2026-12-18,Agent skills that rank Boat on skills.sh,
 official-blog,Boat blog,Official,,https://boat.dev/blog,Boat,https://boat.dev,TRUE,2026-12-18,"Canonical writeups: CPU fleets vs rented GPUs, a game QA'd across 1000+ VMs, the OpenFactory issue-to-PR factory, the provider integration benchmark",
 official-docs,Boat docs,Official,,https://docs.boat.dev,Boat,https://boat.dev,TRUE,2026-12-18,"Platform documentation: snapshots, fork, integrated agents, limits, API",
@@ -53,7 +53,7 @@ demo-game,Siege of the Citadel,Demos & Spectacles,,https://boat.dev/game,Boat,ht
 demo-shakedown,shakedown,Demos & Spectacles,,https://github.com/conrs/shakedown,conrs,https://github.com/conrs,TRUE,2026-12-18,AI playtesting crews for web games on Boat desktops,
 demo-sea-trial,sea-trial,Demos & Spectacles,,https://github.com/Chinteyley/sea-trial,Chinteyley,https://github.com/Chinteyley,TRUE,2026-12-18,Agent stress-tests a startup's site claims in its own sandbox,
 demo-ooz-doom,ooz-doom,Demos & Spectacles,,https://github.com/jb41/ooz-doom,jb41,https://github.com/jb41,TRUE,2026-12-18,Doom-style demo on sandboxes,
-adjacent-raft,raft,Adjacent,,https://github.com/Microck/raft,Microck,https://github.com/Microck,TRUE,2026-12-18,"Self-hosted open-source Boat alternative (Incus), snapshots+forks parity",
+adjacent-raft,raft,Adjacent,,https://github.com/Microck/raft,Microck,https://github.com/Microck,TRUE,2026-12-18,"Self-hosted open-source Boat alternative (Incus), snapshots+forks parity","snapshot,fork"
 official-py-sdk,boat-sdk (Python),Official,,https://pypi.org/project/boat-sdk/,Boat,https://boat.dev,TRUE,2026-12-19,Official Python SDK for the Boat Public API v1 — what Airflow builds on,api
 int-airflow,Apache Airflow,Platform Integrations,,https://github.com/apache/airflow/blob/main/providers/common/ai/src/airflow/providers/common/ai/sandbox/boat.py,Apache,https://github.com/apache,TRUE,2026-12-19,Official Airflow sandbox backend: agent commands run in Boat sandboxes via the official boat-sdk,api
 int-openbot,OpenBot,Platform Integrations,,https://github.com/openbot-hub/openbot,openbot-hub,https://github.com/openbot-hub,TRUE,2026-12-19,Local-first desktop for teams of AI agents; hosted account servers start from named Boat snapshot templates and use Boat webhooks,"snapshot,webhooks"

@@ -45,11 +45,11 @@ _Maintained by the Boat team (ariana-dot-dev)._
 - [battleships](https://github.com/ariana-dot-dev/battleships) — Official comparison of cloud sandbox/VM platforms for agents
 - [Boat blog](https://boat.dev/blog) — Canonical writeups: CPU fleets vs rented GPUs, a game QA'd across 1000+ VMs, the OpenFactory issue-to-PR factory, the provider integration benchmark
 - [Boat docs](https://docs.boat.dev) — Platform documentation: snapshots, fork, integrated agents, limits, API
-- [boat-convex](https://github.com/ariana-dot-dev/boat-convex) — Boat sandboxes (full root Linux VMs) as a Convex component `api`
+- [boat-convex](https://github.com/ariana-dot-dev/boat-convex) — Boat sandboxes (full root Linux VMs) as a Convex component
 - [boat-sdk (Python)](https://pypi.org/project/boat-sdk/) — Official Python SDK for the Boat Public API v1 — what Airflow builds on `api`
 - [cloud-sandbox-vm-skills](https://github.com/ariana-dot-dev/cloud-sandbox-vm-skills) — Agent skills that rank Boat on skills.sh
-- [eve-box](https://github.com/ariana-dot-dev/eve-box) — Adapter for the eve environment framework `api`
-- [harbor-box](https://github.com/ariana-dot-dev/harbor-box) — Adapter for the harbor environment framework `api`
+- [eve-box](https://github.com/ariana-dot-dev/eve-box) — Adapter for the eve environment framework
+- [harbor-box](https://github.com/ariana-dot-dev/harbor-box) — Adapter for the harbor environment framework
 - [optibox](https://github.com/ariana-dot-dev/optibox) — Orchestration for consumer agents: instant shared response while a private sandbox starts/resumes; hands work to agents shipped in the sandbox `resume` `agent`
 
 ## Fleet Managers & Desktops
