@@ -11,7 +11,7 @@ test:              ## run the pytest suite
 
 golden:            ## regenerate tests/golden/README.golden.md (only when the intended output changed)
 	python3 -c "import sys, datetime; sys.path.insert(0, '.'); import generate_readme as g; \
-cats, intro, note = g.load_config(); \
+cats, intro, note, _ = g.load_config(); \
 open('tests/golden/README.golden.md', 'w').write( \
 g.render(g.load_rows(), cats, intro, note, today=datetime.date(2026, 12, 18)))"
 
