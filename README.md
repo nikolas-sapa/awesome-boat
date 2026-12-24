@@ -1,6 +1,8 @@
 # awesome-boat
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+[![CI](https://github.com/nikolas-sapa/awesome-boat/actions/workflows/ci.yml/badge.svg)](https://github.com/nikolas-sapa/awesome-boat/actions/workflows/ci.yml)
+[![Link check](https://github.com/nikolas-sapa/awesome-boat/actions/workflows/link-check.yml/badge.svg)](https://github.com/nikolas-sapa/awesome-boat/actions/workflows/link-check.yml)
 
 The Boat ([boat.dev](https://boat.dev)) ecosystem in one place. Boat is YC-backed "cloud computers for agents": full root Linux VM sandboxes with integrated coding agents, snapshots, fork, and per-sandbox AI usage. Everything people have publicly built on, measured against, or shipped as part of the platform.
 
