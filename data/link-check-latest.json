@@ -1,0 +1,35 @@
+{
+  "checked_at": "2026-12-24T13:51:46Z",
+  "total": 76,
+  "dead": [],
+  "error": [
+    {
+      "link": "https://github.com/amitray007/boat-mcp",
+      "repo": "amitray007/boat-mcp",
+      "status": "ok",
+      "archived": true,
+      "verdict": "error"
+    },
+    {
+      "link": "https://www.npmjs.com/package/@beachside/boat",
+      "status": "403",
+      "verdict": "error",
+      "archived": null
+    },
+    {
+      "link": "https://www.npmjs.com/package/@finalai/sandbox-router-boat",
+      "status": "403",
+      "verdict": "error",
+      "archived": null
+    },
+    {
+      "link": "https://www.npmjs.com/package/@the-vibe-company/armada",
+      "status": "403",
+      "verdict": "error",
+      "archived": null
+    }
+  ],
+  "archived": [
+    "amitray007/boat-mcp"
+  ]
+}
