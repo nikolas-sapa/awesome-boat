@@ -37,32 +37,35 @@ def two_rows():
 
 @pytest.fixture(scope="module")
 def config():
-    cats, intro, note = gen.load_config()
-    return cats, intro, note
+    cats, intro, note, primitives = gen.load_config()
+    return cats, intro, note, primitives
+
+
+VOCAB = ["snapshot", "fork", "resume", "agent", "usage", "api", "webhooks"]
 
 
 # ---------------------------------------------------------------- validation
 
 def test_validate_accepts_valid_rows(config):
-    cats, _, _ = config
+    cats, _, _, _ = config
     assert gen.validate(make_rows(), cats) == []
 
 
 def test_validate_catches_unknown_category(config):
-    cats, _, _ = config
+    cats, _, _, _ = config
     rows = make_rows(category="Not A Category")
     errors = gen.validate(rows, cats)
     assert any("unknown category" in e for e in errors)
 
 
 def test_validate_catches_duplicate_id(config):
-    cats, _, _ = config
+    cats, _, _, _ = config
     errors = gen.validate(two_rows() + make_rows(), cats)
     assert any("duplicate id 'entry-1'" in e for e in errors)
 
 
 def test_validate_catches_duplicate_link(config):
-    cats, _, _ = config
+    cats, _, _, _ = config
     rows = two_rows()
     rows[1]["link"] = rows[0]["link"]
     errors = gen.validate(rows, cats)
@@ -71,7 +74,7 @@ def test_validate_catches_duplicate_link(config):
 
 @pytest.mark.parametrize("field", ["id", "name", "category", "link", "description"])
 def test_validate_catches_empty_required_field(config, field):
-    cats, _, _ = config
+    cats, _, _, _ = config
     rows = make_rows()
     rows[0][field] = "  "
     errors = gen.validate(rows, cats)
@@ -81,7 +84,7 @@ def test_validate_catches_empty_required_field(config, field):
 # ------------------------------------------------------------------ rendering
 
 def test_render_toc_counts_match_active_rows(config):
-    cats, intro, note = config
+    cats, intro, note, _ = config
     rows = two_rows()
     rows[1]["active"] = "FALSE"  # inactive entries must not be counted
     text = gen.render(rows, cats, intro, note, today=FIXED_DATE)
@@ -90,7 +93,7 @@ def test_render_toc_counts_match_active_rows(config):
 
 
 def test_render_excludes_inactive_entries(config):
-    cats, intro, note = config
+    cats, intro, note, _ = config
     rows = two_rows()
     rows[1]["active"] = "FALSE"
     text = gen.render(rows, cats, intro, note, today=FIXED_DATE)
@@ -99,7 +102,7 @@ def test_render_excludes_inactive_entries(config):
 
 
 def test_render_pulse_section(config, tmp_path, monkeypatch):
-    cats, intro, note = config
+    cats, intro, note, _ = config
     monkeypatch.setattr(gen, "TICKER", tmp_path / "ticker.csv")
     with (tmp_path / "ticker.csv").open("w", newline="") as f:
         w = csv.writer(f)
@@ -115,14 +118,14 @@ def test_render_pulse_section(config, tmp_path, monkeypatch):
 
 
 def test_render_skips_pulse_without_ticker(config, tmp_path, monkeypatch):
-    cats, intro, note = config
+    cats, intro, note, _ = config
     monkeypatch.setattr(gen, "TICKER", tmp_path / "missing.csv")
     text = gen.render(two_rows(), cats, intro, note, today=FIXED_DATE)
     assert "Ecosystem pulse" not in text
 
 
 def test_render_renders_subcategories(config):
-    cats, intro, note = config
+    cats, intro, note, _ = config
     rows = make_rows(subcategory="Runners")
     text = gen.render(rows, cats, intro, note, today=FIXED_DATE)
     assert "### Runners" in text
@@ -135,7 +138,7 @@ def test_render_golden_file(config):
 
     Regenerate with:  make golden  (only when the intended output changed).
     """
-    cats, intro, note = config
+    cats, intro, note, _ = config
     rows = gen.load_rows()
     text = gen.render(rows, cats, intro, note, today=FIXED_DATE)
     golden = (REPO / "tests" / "golden" / "README.golden.md").read_text(encoding="utf-8")
@@ -144,5 +147,41 @@ def test_render_golden_file(config):
 
 def test_committed_csv_passes_validation(config):
     """The registry itself must always pass validation."""
-    cats, _, _ = config
-    assert gen.validate(gen.load_rows(), cats) == []
+    cats, _, _, primitives = config
+    assert gen.validate(gen.load_rows(), cats, primitives) == []
+
+
+# ---------------------------------------------------------------- primitives
+
+def test_validate_catches_unknown_primitive(config):
+    cats, _, _, _ = config
+    rows = make_rows(primitives="snapshot,bogus")
+    errors = gen.validate(rows, cats, VOCAB)
+    assert any("unknown primitive 'bogus'" in e for e in errors)
+
+
+def test_validate_accepts_vocabulary_primitives(config):
+    cats, _, _, _ = config
+    rows = make_rows(primitives="snapshot, fork")
+    assert gen.validate(rows, cats, VOCAB) == []
+
+
+def test_validate_empty_primitives_is_fine(config):
+    cats, _, _, _ = config
+    assert gen.validate(make_rows(primitives=""), cats, VOCAB) == []
+
+
+def test_render_appends_primitive_tags(config):
+    cats, intro, note, _ = config
+    rows = make_rows(primitives="snapshot,fork")
+    text = gen.render(rows, cats, intro, note, today=FIXED_DATE)
+    line = next(l for l in text.splitlines() if l.startswith("- [Entry One]"))
+    assert line.endswith(" `snapshot` `fork`")
+
+
+def test_render_untagged_entry_unchanged(config):
+    cats, intro, note, _ = config
+    rows = make_rows(primitives="")
+    text = gen.render(rows, cats, intro, note, today=FIXED_DATE)
+    line = next(l for l in text.splitlines() if l.startswith("- [Entry One]"))
+    assert line == "- [Entry One](https://github.com/example/entry-one) — Does a thing."

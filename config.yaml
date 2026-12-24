@@ -2,6 +2,9 @@
 # Categories in the order they render in the README.
 intro: "The Boat ([boat.dev](https://boat.dev)) ecosystem in one place. Boat is YC-backed \"cloud computers for agents\": full root Linux VM sandboxes with integrated coding agents, snapshots, fork, and per-sandbox AI usage. Everything people have publicly built on, measured against, or shipped as part of the platform."
 note: "Author's note: I built limani, forkatlas, and boat-minute-gap. They are listed here exactly like everything else — by category, no placement games. Everything else is the community's work."
+# Controlled vocabulary for the per-entry `primitives` column in resources.csv.
+# Tag only what the entry's own description names explicitly; empty = unverified.
+primitives: [snapshot, fork, resume, agent, usage, api, webhooks]
 categories:
   - name: "Official"
     description: "Maintained by the Boat team (ariana-dot-dev)."

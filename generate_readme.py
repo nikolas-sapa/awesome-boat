@@ -29,14 +29,15 @@ FIELDS = ["id", "name", "category", "subcategory", "link", "author", "author_lin
 
 def load_config():
     cfg = yaml.safe_load(CONFIG.read_text())
-    return cfg["categories"], cfg.get("intro", ""), cfg.get("note", "")
+    return cfg["categories"], cfg.get("intro", ""), cfg.get("note", ""), cfg.get("primitives", [])
 
 def load_rows():
     with CSV_PATH.open(newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
-def validate(rows, categories):
+def validate(rows, categories, primitives=()):
     known = {c["name"] for c in categories}
+    allowed = set(primitives)
     ids, links = set(), set()
     errors = []
     for i, r in enumerate(rows, 2):
@@ -45,6 +46,9 @@ def validate(rows, categories):
                 errors.append(f"line {i}: empty required field '{f}'")
         if r["category"] not in known:
             errors.append(f"line {i}: unknown category '{r['category']}'")
+        for p in [p.strip() for p in r.get("primitives", "").split(",") if p.strip()]:
+            if p not in allowed:
+                errors.append(f"line {i}: unknown primitive '{p}' (allowed: {sorted(allowed)})")
         if r["id"] in ids:
             errors.append(f"line {i}: duplicate id '{r['id']}'")
         if r["link"] in links:
@@ -81,6 +85,11 @@ def render_pulse(ticker):
     lines.append("")
     return lines
 
+def entry_line(r):
+    """One list line: name, description, then primitives as inline-code chips."""
+    tags = " ".join(f"`{p}`" for p in r.get("primitives", "").split(",") if p.strip())
+    return f"- [{r['name']}]({r['link']}) — {r['description']}" + (f" {tags}" if tags else "")
+
 def render(rows, categories, intro, note, today=None):
     if today is None:
         today = datetime.date.today()
@@ -108,11 +117,11 @@ def render(rows, categories, intro, note, today=None):
             for s in subs:
                 lines += [f"### {s}", ""]
                 for r in [x for x in sub if x["subcategory"] == s]:
-                    lines.append(f"- [{r['name']}]({r['link']}) — {r['description']}")
+                    lines.append(entry_line(r))
                 lines.append("")
         else:
             for r in sorted(sub, key=lambda x: x["name"].lower()):
-                lines.append(f"- [{r['name']}]({r['link']}) — {r['description']}")
+                lines.append(entry_line(r))
             lines.append("")
     lines += ["---", "",
               f"**Adding something?** Open an issue or PR — one line on what it does and a link is enough. See [CONTRIBUTING.md](CONTRIBUTING.md).",
@@ -120,9 +129,9 @@ def render(rows, categories, intro, note, today=None):
     return "\n".join(lines)
 
 def main():
-    categories, intro, note = load_config()
+    categories, intro, note, primitives = load_config()
     rows = load_rows()
-    errors = validate(rows, categories)
+    errors = validate(rows, categories, primitives)
     if errors:
         print("VALIDATION FAILED:")
         for e in errors: print(" -", e)
