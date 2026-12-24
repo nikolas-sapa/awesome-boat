@@ -29,7 +29,7 @@ FIELDS = ["id", "name", "category", "subcategory", "link", "author", "author_lin
 
 def load_config():
     cfg = yaml.safe_load(CONFIG.read_text())
-    return cfg["categories"], cfg.get("intro", ""), cfg.get("note", ""), cfg.get("primitives", [])
+    return cfg["categories"], cfg.get("intro", ""), cfg.get("note", ""), cfg.get("primitives", []), cfg.get("badges", [])
 
 def load_rows():
     with CSV_PATH.open(newline="", encoding="utf-8") as f:
@@ -90,11 +90,15 @@ def entry_line(r):
     tags = " ".join(f"`{p}`" for p in r.get("primitives", "").split(",") if p.strip())
     return f"- [{r['name']}]({r['link']}) — {r['description']}" + (f" {tags}" if tags else "")
 
-def render(rows, categories, intro, note, today=None):
+def render(rows, categories, intro, note, today=None, badges=None):
     if today is None:
         today = datetime.date.today()
-    lines = ["# awesome-boat", "",
-             f"[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)", "",
+    badges = badges if badges is not None else []
+    lines = ["# awesome-boat", ""]
+    lines += [b for b in badges]
+    if badges:
+        lines.append("")
+    lines += [f"[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)", "",
              intro, "",
              f"<sub>{note}</sub>", ""]
     ticker = load_ticker_top()
@@ -129,14 +133,14 @@ def render(rows, categories, intro, note, today=None):
     return "\n".join(lines)
 
 def main():
-    categories, intro, note, primitives = load_config()
+    categories, intro, note, primitives, badges_cfg = load_config()
     rows = load_rows()
     errors = validate(rows, categories, primitives)
     if errors:
         print("VALIDATION FAILED:")
         for e in errors: print(" -", e)
         sys.exit(1)
-    output = render(rows, categories, intro, note)
+    output = render(rows, categories, intro, note, badges=badges_cfg)
     if "--check" in sys.argv[1:]:
         current = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
         if output != current:

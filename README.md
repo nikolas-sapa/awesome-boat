@@ -1,5 +1,8 @@
 # awesome-boat
 
+[![CI](https://github.com/nikolas-sapa/awesome-boat/actions/workflows/ci.yml/badge.svg)](https://github.com/nikolas-sapa/awesome-boat/actions/workflows/ci.yml)
+[![Link check](https://github.com/nikolas-sapa/awesome-boat/actions/workflows/link-check.yml/badge.svg)](https://github.com/nikolas-sapa/awesome-boat/actions/workflows/link-check.yml)
+
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![CI](https://github.com/nikolas-sapa/awesome-boat/actions/workflows/ci.yml/badge.svg)](https://github.com/nikolas-sapa/awesome-boat/actions/workflows/ci.yml)
 [![Link check](https://github.com/nikolas-sapa/awesome-boat/actions/workflows/link-check.yml/badge.svg)](https://github.com/nikolas-sapa/awesome-boat/actions/workflows/link-check.yml)
@@ -14,9 +17,9 @@ The Boat ([boat.dev](https://boat.dev)) ecosystem in one place. Boat is YC-backe
 
 | Repository | Stars | Forks |
 |---|---:|---:|
-| [openclaw/openclaw](https://github.com/openclaw/openclaw) | 396714 | 83278 |
+| [openclaw/openclaw](https://github.com/openclaw/openclaw) | 396716 | 83278 |
 | [apache/airflow](https://github.com/apache/airflow) | 48063 | 18732 |
-| [openbot-hub/openbot](https://github.com/openbot-hub/openbot) | 19147 | 1902 |
+| [openbot-hub/openbot](https://github.com/openbot-hub/openbot) | 19149 | 1902 |
 | [omnigent-ai/omnigent](https://github.com/omnigent-ai/omnigent) | 11924 | 2046 |
 | [Anil-matcha/suparagent](https://github.com/Anil-matcha/suparagent) | 7408 | 990 |
 | [davidondrej/skills](https://github.com/davidondrej/skills) | 4446 | 628 |

@@ -37,7 +37,7 @@ def two_rows():
 
 @pytest.fixture(scope="module")
 def config():
-    cats, intro, note, primitives = gen.load_config()
+    cats, intro, note, primitives, badges = gen.load_config()
     return cats, intro, note, primitives
 
 
