@@ -61,8 +61,8 @@
     }
   ],
   "counts": {
-    "total": 91,
-    "active": 86
+    "total": 92,
+    "active": 87
   },
   "entries": [
     {
@@ -1329,6 +1329,21 @@
       "active": true,
       "date_added": "2026-12-28",
       "description": "eBPF instrumentation for AI coding agents and a Codex npm supply-chain gym on Boat sandboxes",
+      "primitives": [
+        "agent"
+      ]
+    },
+    {
+      "id": "fleet-t3-boat",
+      "name": "t3-boat",
+      "category": "Fleet Managers & Desktops",
+      "subcategory": null,
+      "link": "https://github.com/rafaelkupper/t3-boat",
+      "author": "rafaelkupper",
+      "author_link": "https://github.com/rafaelkupper",
+      "active": true,
+      "date_added": "2026-12-28",
+      "description": "MCP bridge that runs native T3 Code delegates on disposable Boat VMs, one coding agent per VM, with follow-ups from T3. Optional web patch for pairing and cleanup.",
       "primitives": [
         "agent"
       ]

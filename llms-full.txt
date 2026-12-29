@@ -29,6 +29,7 @@ Active entries as of 2026-12-28. Source of truth: resources.csv.
 - fleet-limani | limani | - | https://github.com/nikolas-sapa/limani | - | Unofficial fleet control plane: admission control, kill-switch containment, recovery
 - fleet-openfactory | OpenFactory | - | https://github.com/kunalm2345/openfactory | fork,snapshot,resume | Issue-to-PR software factory featured on the Boat blog: triage, then build and review each change in separate sandbox forks
 - fleet-supercomputer | supercomputer | - | https://github.com/monotykamary/supercomputer | - | Job runner over a warm Boat VM pool; RunPod for GPU, Modal fallback
+- fleet-t3-boat | t3-boat | - | https://github.com/rafaelkupper/t3-boat | agent | MCP bridge that runs native T3 Code delegates on disposable Boat VMs, one coding agent per VM, with follow-ups from T3. Optional web patch for pairing and cleanup.
 - fleet-t3boat | t3boat | - | https://github.com/trevize-dev/t3boat | - | MCP server: T3 Code orchestrator boots Boat sandboxes for subagents, idle-reaper cleanup
 - fleet-t3fleet | t3fleet | - | https://github.com/flemzord/t3fleet | - | Go daemon pairing T3 Code with workers on Boat or Namespace
 - fleet-t3fleet-rs | t3fleet (Rust) | - | https://github.com/abaudhuin/t3fleet | - | Minimal Rust control plane + CLI for managing Boat sandboxes with T3 Code
