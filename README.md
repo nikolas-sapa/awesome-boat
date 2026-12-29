@@ -195,4 +195,4 @@ _Third-party reviews and explainers of Boat._
 
 **Adding something?** Open a [resource issue](https://github.com/nikolas-sapa/awesome-boat/issues/new?template=recommend-resource.yml) or a PR. One line on what it does and a link is enough. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-<sub>Descriptions are the authors' own, compressed. Snapshot discipline: stats quoted per-entry carry their capture date. 87 active entries. Last render: 2026-12-28.</sub>
+<sub>Descriptions are the authors' own, compressed. Snapshot discipline: stats quoted per-entry carry their capture date. 87 active entries. Last render: 2026-12-29.</sub>

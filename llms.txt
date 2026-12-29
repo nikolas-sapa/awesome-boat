@@ -30,4 +30,4 @@ Edit resources.csv, then run `python3 generate_readme.py`. Do not edit README.md
 - Demos & Spectacles: 6
 - Adjacent: 2
 
-Active entries: 87. Rendered: 2026-12-28.
+Active entries: 87. Rendered: 2026-12-29.
