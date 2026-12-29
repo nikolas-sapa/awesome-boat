@@ -61,8 +61,8 @@
     }
   ],
   "counts": {
-    "total": 92,
-    "active": 87
+    "total": 94,
+    "active": 88
   },
   "entries": [
     {
@@ -185,8 +185,14 @@
       "author_link": "https://boat.dev",
       "active": true,
       "date_added": "2026-12-18",
-      "description": "Platform documentation: snapshots, fork, integrated agents, limits, API",
-      "primitives": []
+      "description": "Platform documentation: snapshots, fork, resume, integrated agents, limits, API",
+      "primitives": [
+        "snapshot",
+        "fork",
+        "resume",
+        "agent",
+        "api"
+      ]
     },
     {
       "id": "fleet-flotilla",
@@ -978,9 +984,9 @@
       "link": "https://www.npmjs.com/package/@finalai/sandbox-router-boat",
       "author": "finalai",
       "author_link": null,
-      "active": true,
+      "active": false,
       "date_added": "2026-12-19",
-      "description": "Boat provider for the Sandbox Router over the public REST API",
+      "description": "Boat provider for the Sandbox Router over the public REST API. npm registry returned 404 on 2026-12-29",
       "primitives": [
         "api"
       ]
@@ -1202,7 +1208,7 @@
       "author_link": "https://github.com/kunalm2345",
       "active": true,
       "date_added": "2026-12-28",
-      "description": "Issue-to-PR software factory featured on the Boat blog: triage, then build and review each change in separate sandbox forks",
+      "description": "Issue-to-PR software factory featured on the Boat blog: triage, then build and review each change in separate sandbox forks. README still uses the legacy Box and ascii.dev names",
       "primitives": [
         "fork",
         "snapshot",
@@ -1344,6 +1350,36 @@
       "active": true,
       "date_added": "2026-12-28",
       "description": "MCP bridge that runs native T3 Code delegates on disposable Boat VMs, one coding agent per VM, with follow-ups from T3. Optional web patch for pairing and cleanup.",
+      "primitives": [
+        "agent"
+      ]
+    },
+    {
+      "id": "sdk-remote-mcp",
+      "name": "boat-remote-mcp",
+      "category": "SDKs & Observability",
+      "subcategory": null,
+      "link": "https://github.com/amxv/boat-remote-mcp",
+      "author": "amxv",
+      "author_link": "https://github.com/amxv",
+      "active": true,
+      "date_added": "2026-12-29",
+      "description": "Self-hosted MCP server for inspecting, stopping and resuming Boat cloud machines",
+      "primitives": [
+        "resume"
+      ]
+    },
+    {
+      "id": "int-sbx",
+      "name": "sbx",
+      "category": "Platform Integrations",
+      "subcategory": null,
+      "link": "https://github.com/sbxhq/sbx",
+      "author": "sbxhq",
+      "author_link": "https://github.com/sbxhq",
+      "active": true,
+      "date_added": "2026-12-29",
+      "description": "Open-source orchestrator: each branch or coding agent gets a sandbox from a repo recipe. Boat is a named compute provider",
       "primitives": [
         "agent"
       ]

@@ -35,7 +35,7 @@ Primitive tags, used only when the entry itself names them:
 - [Harness & Chat Plugins](#harness--chat-plugins) — 12
 - [CI & Testing](#ci--testing) — 9
 - [Persistence & Lifecycle](#persistence--lifecycle) — 6
-- [SDKs & Observability](#sdks--observability) — 9
+- [SDKs & Observability](#sdks--observability) — 10
 - [Platform Integrations](#platform-integrations) — 15
 - [Demos & Spectacles](#demos--spectacles) — 6
 - [Adjacent](#adjacent) — 2
@@ -49,7 +49,7 @@ _Maintained by the Boat team (ariana-dot-dev)._
 - [agent-server](https://github.com/ariana-dot-dev/agent-server) — The sandbox agent, CLI and SDK releases `agent` `api`
 - [battleships](https://github.com/ariana-dot-dev/battleships) — Official comparison of cloud sandbox/VM platforms for agents
 - [Boat blog](https://boat.dev/blog) — Canonical writeups: CPU fleets vs rented GPUs, a game QA'd across 1000+ VMs, the OpenFactory issue-to-PR factory, the provider integration benchmark
-- [Boat docs](https://docs.boat.dev) — Platform documentation: snapshots, fork, integrated agents, limits, API
+- [Boat docs](https://docs.boat.dev) — Platform documentation: snapshots, fork, resume, integrated agents, limits, API `snapshot` `fork` `resume` `agent` `api`
 - [boat-convex](https://github.com/ariana-dot-dev/boat-convex) — Boat sandboxes (full root Linux VMs) as a Convex component
 - [boat-sdk (Python)](https://pypi.org/project/boat-sdk/) — Official Python SDK for the Boat Public API v1 — what Airflow builds on `api`
 - [boat-sdk (TypeScript)](https://docs.boat.dev/sdks/overview) — Official TypeScript SDK for the Boat Public API v1 (@boatdev/sdk) `api`
@@ -74,7 +74,7 @@ _Run and watch many agent sandboxes from one place._
 - [flotilla-public](https://github.com/Rystic-Inc/flotilla-public) — Public source companion to flotilla: launch / steer / relay / watch coding agents in Boat sandboxes
 - [kifune](https://github.com/Kiriketsuki/kifune) — Offload heavy work from T3 Code to boat.dev sandboxes. Rust CLI with a thin MCP layer.
 - [limani](https://github.com/nikolas-sapa/limani) — Unofficial fleet control plane: admission control, kill-switch containment, recovery
-- [OpenFactory](https://github.com/kunalm2345/openfactory) — Issue-to-PR software factory featured on the Boat blog: triage, then build and review each change in separate sandbox forks `fork` `snapshot` `resume`
+- [OpenFactory](https://github.com/kunalm2345/openfactory) — Issue-to-PR software factory featured on the Boat blog: triage, then build and review each change in separate sandbox forks. README still uses the legacy Box and ascii.dev names `fork` `snapshot` `resume`
 - [supercomputer](https://github.com/monotykamary/supercomputer) — Job runner over a warm Boat VM pool; RunPod for GPU, Modal fallback
 - [t3-boat](https://github.com/rafaelkupper/t3-boat) — MCP bridge that runs native T3 Code delegates on disposable Boat VMs, one coding agent per VM, with follow-ups from T3. Optional web patch for pairing and cleanup. `agent`
 - [t3boat](https://github.com/trevize-dev/t3boat) — MCP server: T3 Code orchestrator boots Boat sandboxes for subagents, idle-reaper cleanup
@@ -137,6 +137,7 @@ _Client libraries, protocol bridges, dashboards._
 
 - [boat-cli-rs](https://github.com/caelurium/boat-cli-rs) — Independent Rust CLI `api`
 - [boat-client-rs](https://github.com/nessalabs/boat-client-rs) — Async Rust client `api`
+- [boat-remote-mcp](https://github.com/amxv/boat-remote-mcp) — Self-hosted MCP server for inspecting, stopping and resuming Boat cloud machines `resume`
 - [boat-sdk](https://github.com/voxgig-sdk/boat-sdk) — Unofficial SDKs in 6 languages + CLI + MCP server `api`
 - [boat-sdk-rs](https://github.com/caelurium/boat-sdk-rs) — Rust SDK `api`
 - [executor-app-boat](https://github.com/balasivagn/executor-app-boat) — Executor app for Boat cloud sandboxes: curated tools, full OpenAPI v1 router, and live React dashboard `api`
@@ -167,7 +168,7 @@ _Boat as a first-class provider inside other products._
 - [OneCLI](https://github.com/onecli/onecli) — Agent vault: API keys never enter the sandbox. Boat is one named sandbox among E2B, Daytona, Modal, and Vercel
 - [OpenBot](https://github.com/openbot-hub/openbot) — Local-first desktop for teams of AI agents; hosted account servers start from named Boat snapshot templates and use Boat webhooks `snapshot` `webhooks`
 - [openclaw](https://github.com/openclaw/openclaw) — Agent framework with first-party Boat support (docs/install/boat.md)
-- [Sandbox Router (boat)](https://www.npmjs.com/package/@finalai/sandbox-router-boat) — Boat provider for the Sandbox Router over the public REST API `api`
+- [sbx](https://github.com/sbxhq/sbx) — Open-source orchestrator: each branch or coding agent gets a sandbox from a repo recipe. Boat is a named compute provider `agent`
 - [Suparagent](https://github.com/Anil-matcha/suparagent) — Open-source AI coworkers with isolated computers and approvals; hosted preview is BYO-Boat-key `api`
 - [Zeron](https://github.com/zeronsh/zeron) — Native control plane for Claude Code/Codex/Cursor/Devin; Boat is the default sandbox provider
 
@@ -195,4 +196,4 @@ _Third-party reviews and explainers of Boat._
 
 **Adding something?** Open a [resource issue](https://github.com/nikolas-sapa/awesome-boat/issues/new?template=recommend-resource.yml) or a PR. One line on what it does and a link is enough. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-<sub>Descriptions are the authors' own, compressed. Snapshot discipline: stats quoted per-entry carry their capture date. 87 active entries. Last render: 2026-12-18.</sub>
+<sub>Descriptions are the authors' own, compressed. Snapshot discipline: stats quoted per-entry carry their capture date. 88 active entries. Last render: 2026-12-18.</sub>
