@@ -31,7 +31,7 @@ Primitive tags, used only when the entry itself names them:
 ## Table of Contents
 
 - [Official](#official) — 13
-- [Fleet Managers & Desktops](#fleet-managers--desktops) — 14
+- [Fleet Managers & Desktops](#fleet-managers--desktops) — 15
 - [Harness & Chat Plugins](#harness--chat-plugins) — 12
 - [CI & Testing](#ci--testing) — 9
 - [Persistence & Lifecycle](#persistence--lifecycle) — 6
@@ -76,6 +76,7 @@ _Run and watch many agent sandboxes from one place._
 - [limani](https://github.com/nikolas-sapa/limani) — Unofficial fleet control plane: admission control, kill-switch containment, recovery
 - [OpenFactory](https://github.com/kunalm2345/openfactory) — Issue-to-PR software factory featured on the Boat blog: triage, then build and review each change in separate sandbox forks `fork` `snapshot` `resume`
 - [supercomputer](https://github.com/monotykamary/supercomputer) — Job runner over a warm Boat VM pool; RunPod for GPU, Modal fallback
+- [t3-boat](https://github.com/rafaelkupper/t3-boat) — MCP bridge that runs native T3 Code delegates on disposable Boat VMs, one coding agent per VM, with follow-ups from T3. Optional web patch for pairing and cleanup. `agent`
 - [t3boat](https://github.com/trevize-dev/t3boat) — MCP server: T3 Code orchestrator boots Boat sandboxes for subagents, idle-reaper cleanup
 - [t3fleet](https://github.com/flemzord/t3fleet) — Go daemon pairing T3 Code with workers on Boat or Namespace
 - [t3fleet (Rust)](https://github.com/abaudhuin/t3fleet) — Minimal Rust control plane + CLI for managing Boat sandboxes with T3 Code
@@ -194,4 +195,4 @@ _Third-party reviews and explainers of Boat._
 
 **Adding something?** Open a [resource issue](https://github.com/nikolas-sapa/awesome-boat/issues/new?template=recommend-resource.yml) or a PR. One line on what it does and a link is enough. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-<sub>Descriptions are the authors' own, compressed. Snapshot discipline: stats quoted per-entry carry their capture date. 86 active entries. Last render: 2026-12-28.</sub>
+<sub>Descriptions are the authors' own, compressed. Snapshot discipline: stats quoted per-entry carry their capture date. 87 active entries. Last render: 2026-12-28.</sub>

@@ -21,7 +21,7 @@ Edit resources.csv, then run `python3 generate_readme.py`. Do not edit README.md
 ## Categories
 
 - Official: 13
-- Fleet Managers & Desktops: 14
+- Fleet Managers & Desktops: 15
 - Harness & Chat Plugins: 12
 - CI & Testing: 9
 - Persistence & Lifecycle: 6
@@ -30,4 +30,4 @@ Edit resources.csv, then run `python3 generate_readme.py`. Do not edit README.md
 - Demos & Spectacles: 6
 - Adjacent: 2
 
-Active entries: 86. Rendered: 2026-12-28.
+Active entries: 87. Rendered: 2026-12-28.
